@@ -1,0 +1,269 @@
+﻿@model IEnumerable<SistemaControlCalidad.Models.InspeccionCalidad>
+
+@{
+    ViewData["Title"] = "Control de Calidad";
+}
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1>Control de Calidad</h1>
+            <p class="text-muted">
+                Administración de inspecciones de calidad
+            </p>
+        </div>
+
+        <div>
+            <a asp-controller="Calidad"
+               asp-action="Dashboard"
+               class="btn btn-outline-primary">
+                Dashboard
+            </a>
+
+            <a asp-controller="Calidad"
+               asp-action="Create"
+               class="btn btn-primary">
+                Nueva inspección
+            </a>
+        </div>
+    </div>
+
+    @if (TempData["MensajeExito"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show"
+             role="alert">
+
+            @TempData["MensajeExito"]
+
+            <button type="button"
+                    class="btn-close"
+                    data-bs-dismiss="alert"
+                    aria-label="Cerrar">
+            </button>
+        </div>
+    }
+
+    <div class="card shadow-sm mb-4">
+        <div class="card-body">
+
+            <h5 class="card-title mb-3">Buscar inspecciones</h5>
+
+            <form asp-controller="Calidad"
+                  asp-action="Buscar"
+                  method="get"
+                  class="row g-2">
+
+                <div class="col-md-10">
+                    <input type="text"
+                           name="texto"
+                           value="@ViewBag.TextoBusqueda"
+                           class="form-control"
+                           placeholder="Buscar por número, lote, producto, inspector o defecto..." />
+                </div>
+
+                <div class="col-md-2 d-grid">
+                    <button type="submit"
+                            class="btn btn-primary">
+                        Buscar
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="card shadow-sm mb-4">
+        <div class="card-body">
+
+            <h5 class="card-title mb-3">Filtrar inspecciones</h5>
+
+            <form asp-controller="Calidad"
+                  asp-action="Filtrar"
+                  method="get"
+                  class="row g-3">
+
+                <div class="col-md-3">
+                    <label class="form-label">Resultado</label>
+
+                    <select name="resultado"
+                            class="form-select">
+
+                        <option value="">Todos</option>
+
+                        <option value="Aprobado"
+                                selected="@(ViewBag.ResultadoSeleccionado == "Aprobado")">
+                            Aprobado
+                        </option>
+
+                        <option value="Rechazado"
+                                selected="@(ViewBag.ResultadoSeleccionado == "Rechazado")">
+                            Rechazado
+                        </option>
+                    </select>
+                </div>
+
+                <div class="col-md-3">
+                    <label class="form-label">Producto</label>
+
+                    <select name="producto"
+                            asp-items="ViewBag.Productos"
+                            class="form-select">
+
+                        <option value="">Todos los productos</option>
+                    </select>
+                </div>
+
+                <div class="col-md-3">
+                    <label class="form-label">Inspector</label>
+
+                    <select name="inspector"
+                            asp-items="ViewBag.Inspectores"
+                            class="form-select">
+
+                        <option value="">Todos los inspectores</option>
+                    </select>
+                </div>
+
+                <div class="col-md-3 d-flex align-items-end gap-2">
+
+                    <button type="submit"
+                            class="btn btn-secondary flex-fill">
+                        Filtrar
+                    </button>
+
+                    <a asp-controller="Calidad"
+                       asp-action="Index"
+                       class="btn btn-outline-secondary">
+                        Limpiar
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h5 class="card-title mb-0">
+                    Inspecciones registradas
+                </h5>
+
+                <span class="badge bg-primary">
+                    Total: @Model.Count()
+                </span>
+            </div>
+
+            @if (!Model.Any())
+            {
+                <div class="alert alert-warning">
+                    No se encontraron inspecciones.
+                </div>
+            }
+            else
+            {
+                <div class="table-responsive">
+
+                    <table class="table table-striped table-hover align-middle">
+
+                        <thead class="table-dark">
+                            <tr>
+                                <th>Número</th>
+                                <th>Lote</th>
+                                <th>Producto</th>
+                                <th>Inspector</th>
+                                <th>Inspeccionados</th>
+                                <th>Defectuosos</th>
+                                <th>Defectos</th>
+                                <th>Resultado</th>
+                                <th>Fecha</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            @foreach (var inspeccion in Model)
+                            {
+                                decimal porcentaje =
+                                    inspeccion.CalcularPorcentajeDefectos();
+
+                                <tr>
+                                    <td>
+                                        <strong>
+                                            @inspeccion.NumeroInspeccion
+                                        </strong>
+                                    </td>
+
+                                    <td>@inspeccion.Lote</td>
+
+                                    <td>@inspeccion.Producto</td>
+
+                                    <td>@inspeccion.Inspector</td>
+
+                                    <td>
+                                        @inspeccion.CantidadInspeccionada
+                                    </td>
+
+                                    <td>
+                                        @inspeccion.CantidadDefectuosa
+                                    </td>
+
+                                    <td>
+                                        @porcentaje.ToString("0.00") %
+                                    </td>
+
+                                    <td>
+                                        @if (inspeccion.Resultado == "Aprobado")
+                                        {
+                                            <span class="badge bg-success">
+                                                Aprobado
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-danger">
+                                                Rechazado
+                                            </span>
+                                        }
+                                    </td>
+
+                                    <td>
+                                        @inspeccion.FechaInspeccion.ToString("dd/MM/yyyy")
+                                    </td>
+
+                                    <td>
+                                        <div class="btn-group btn-group-sm">
+
+                                            <a asp-controller="Calidad"
+                                               asp-action="Details"
+                                               asp-route-id="@inspeccion.Id"
+                                               class="btn btn-outline-info">
+                                                Ver
+                                            </a>
+
+                                            <a asp-controller="Calidad"
+                                               asp-action="Edit"
+                                               asp-route-id="@inspeccion.Id"
+                                               class="btn btn-outline-warning">
+                                                Editar
+                                            </a>
+
+                                            <a asp-controller="Calidad"
+                                               asp-action="Delete"
+                                               asp-route-id="@inspeccion.Id"
+                                               class="btn btn-outline-danger">
+                                                Eliminar
+                                            </a>
+
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+
+                    </table>
+                </div>
+            }
+        </div>
+    </div>
+</div>

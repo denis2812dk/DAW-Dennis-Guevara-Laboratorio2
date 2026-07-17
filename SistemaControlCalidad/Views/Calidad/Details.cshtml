@@ -1,0 +1,172 @@
+﻿@model SistemaControlCalidad.ViewModels.InspeccionViewModel
+
+@{
+    ViewData["Title"] = "Detalle de inspección";
+}
+
+<div class="container mt-4">
+
+    <div class="row justify-content-center">
+        <div class="col-lg-9">
+
+            <div class="card shadow-sm">
+
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <div>
+                        <h3 class="mb-0">
+                            Detalle de inspección
+                        </h3>
+
+                        <small class="text-muted">
+                            @Model.Inspeccion.NumeroInspeccion
+                        </small>
+                    </div>
+
+                    <span class="badge @(Model.Inspeccion.Resultado == "Aprobado" ? "bg-success" : "bg-danger") fs-6">
+                        @Model.Inspeccion.Resultado
+                    </span>
+                </div>
+
+                <div class="card-body">
+
+                    <div class="row mb-4">
+
+                        <div class="col-md-6">
+                            <div class="border rounded p-3 h-100">
+                                <h5 class="mb-3">Información general</h5>
+
+                                <dl class="row mb-0">
+
+                                    <dt class="col-sm-5">
+                                        Número:
+                                    </dt>
+                                    <dd class="col-sm-7">
+                                        @Model.Inspeccion.NumeroInspeccion
+                                    </dd>
+
+                                    <dt class="col-sm-5">
+                                        Lote:
+                                    </dt>
+                                    <dd class="col-sm-7">
+                                        @Model.Inspeccion.Lote
+                                    </dd>
+
+                                    <dt class="col-sm-5">
+                                        Producto:
+                                    </dt>
+                                    <dd class="col-sm-7">
+                                        @Model.Inspeccion.Producto
+                                    </dd>
+
+                                    <dt class="col-sm-5">
+                                        Inspector:
+                                    </dt>
+                                    <dd class="col-sm-7">
+                                        @Model.Inspeccion.Inspector
+                                    </dd>
+
+                                    <dt class="col-sm-5">
+                                        Fecha:
+                                    </dt>
+                                    <dd class="col-sm-7">
+                                        @Model.Inspeccion.FechaInspeccion.ToString("dd/MM/yyyy")
+                                    </dd>
+
+                                </dl>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6 mt-3 mt-md-0">
+                            <div class="border rounded p-3 h-100">
+                                <h5 class="mb-3">Resultados</h5>
+
+                                <dl class="row mb-0">
+
+                                    <dt class="col-sm-7">
+                                        Cantidad inspeccionada:
+                                    </dt>
+                                    <dd class="col-sm-5">
+                                        @Model.Inspeccion.CantidadInspeccionada
+                                    </dd>
+
+                                    <dt class="col-sm-7">
+                                        Cantidad defectuosa:
+                                    </dt>
+                                    <dd class="col-sm-5">
+                                        @Model.Inspeccion.CantidadDefectuosa
+                                    </dd>
+
+                                    <dt class="col-sm-7">
+                                        Porcentaje de defectos:
+                                    </dt>
+                                    <dd class="col-sm-5">
+                                        @Model.PorcentajeDefectos.ToString("0.00") %
+                                    </dd>
+
+                                    <dt class="col-sm-7">
+                                        Tipo de defecto:
+                                    </dt>
+                                    <dd class="col-sm-5">
+                                        @(string.IsNullOrWhiteSpace(Model.Inspeccion.TipoDefecto)
+                                            ? "Sin información"
+                                            : Model.Inspeccion.TipoDefecto)
+                                    </dd>
+
+                                    <dt class="col-sm-7">
+                                        Nivel de calidad:
+                                    </dt>
+                                    <dd class="col-sm-5">
+                                        <span class="@Model.ClaseCss fw-bold">
+                                            @Model.NivelCalidad
+                                        </span>
+                                    </dd>
+
+                                </dl>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    @if (Model.PorcentajeDefectos > 5)
+                    {
+                        <div class="alert alert-danger">
+                            Esta inspección supera el límite permitido del 5 % de defectos.
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="alert alert-success">
+                            Esta inspección se encuentra dentro del límite permitido de defectos.
+                        </div>
+                    }
+
+                    <div class="d-flex justify-content-end gap-2">
+
+                        <a asp-controller="Calidad"
+                           asp-action="Index"
+                           class="btn btn-outline-secondary">
+                            Volver
+                        </a>
+
+                        <a asp-controller="Calidad"
+                           asp-action="Edit"
+                           asp-route-id="@Model.Inspeccion.Id"
+                           class="btn btn-warning">
+                            Editar
+                        </a>
+
+                        <a asp-controller="Calidad"
+                           asp-action="Delete"
+                           asp-route-id="@Model.Inspeccion.Id"
+                           class="btn btn-danger">
+                            Eliminar
+                        </a>
+
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>

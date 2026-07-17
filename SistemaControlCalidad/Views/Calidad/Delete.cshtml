@@ -1,0 +1,130 @@
+﻿@model SistemaControlCalidad.Models.InspeccionCalidad
+
+@{
+    ViewData["Title"] = "Eliminar inspección";
+}
+
+<div class="container mt-4">
+
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+
+            <div class="card shadow-sm border-danger">
+
+                <div class="card-header bg-danger text-white">
+                    <h3 class="mb-0">Eliminar inspección</h3>
+                </div>
+
+                <div class="card-body">
+
+                    <div class="alert alert-warning">
+                        ¿Está seguro de que desea eliminar esta inspección?
+                        Esta acción no se puede deshacer.
+                    </div>
+
+                    <dl class="row">
+
+                        <dt class="col-sm-4">
+                            Número de inspección
+                        </dt>
+                        <dd class="col-sm-8">
+                            @Model.NumeroInspeccion
+                        </dd>
+
+                        <dt class="col-sm-4">
+                            Lote
+                        </dt>
+                        <dd class="col-sm-8">
+                            @Model.Lote
+                        </dd>
+
+                        <dt class="col-sm-4">
+                            Producto
+                        </dt>
+                        <dd class="col-sm-8">
+                            @Model.Producto
+                        </dd>
+
+                        <dt class="col-sm-4">
+                            Inspector
+                        </dt>
+                        <dd class="col-sm-8">
+                            @Model.Inspector
+                        </dd>
+
+                        <dt class="col-sm-4">
+                            Cantidad inspeccionada
+                        </dt>
+                        <dd class="col-sm-8">
+                            @Model.CantidadInspeccionada
+                        </dd>
+
+                        <dt class="col-sm-4">
+                            Cantidad defectuosa
+                        </dt>
+                        <dd class="col-sm-8">
+                            @Model.CantidadDefectuosa
+                        </dd>
+
+                        <dt class="col-sm-4">
+                            Resultado
+                        </dt>
+                        <dd class="col-sm-8">
+
+                            @if (Model.Resultado == "Aprobado")
+                            {
+                                <span class="badge bg-success">
+                                    Aprobado
+                                </span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-danger">
+                                    Rechazado
+                                </span>
+                            }
+
+                        </dd>
+
+                        <dt class="col-sm-4">
+                            Fecha
+                        </dt>
+                        <dd class="col-sm-8">
+                            @Model.FechaInspeccion.ToString("dd/MM/yyyy")
+                        </dd>
+
+                    </dl>
+
+                    <form asp-controller="Calidad"
+                          asp-action="DeleteConfirmed"
+                          method="post">
+
+                        @Html.AntiForgeryToken()
+
+                        <input type="hidden"
+                               name="id"
+                               value="@Model.Id" />
+
+                        <div class="d-flex justify-content-end gap-2">
+
+                            <a asp-controller="Calidad"
+                               asp-action="Index"
+                               class="btn btn-outline-secondary">
+                                Cancelar
+                            </a>
+
+                            <button type="submit"
+                                    class="btn btn-danger">
+                                Eliminar definitivamente
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>

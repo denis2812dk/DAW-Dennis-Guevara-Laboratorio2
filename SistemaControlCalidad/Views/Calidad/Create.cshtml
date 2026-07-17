@@ -1,0 +1,229 @@
+﻿@model SistemaControlCalidad.Models.InspeccionCalidad
+
+@{
+    ViewData["Title"] = "Nueva inspección";
+}
+
+<div class="container mt-4">
+
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    <h3 class="mb-0">Registrar nueva inspección</h3>
+                </div>
+
+                <div class="card-body">
+
+                    <form asp-controller="Calidad"
+                          asp-action="Create"
+                          method="post">
+
+                        @Html.AntiForgeryToken()
+
+                        <div asp-validation-summary="ModelOnly"
+                             class="alert alert-danger">
+                        </div>
+
+                        <div class="row">
+
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="NumeroInspeccion"
+                                       class="form-label">
+                                </label>
+
+                                <input asp-for="NumeroInspeccion"
+                                       class="form-control"
+                                       placeholder="Ejemplo: INS-036" />
+
+                                <span asp-validation-for="NumeroInspeccion"
+                                      class="text-danger">
+                                </span>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Lote"
+                                       class="form-label">
+                                </label>
+
+                                <input asp-for="Lote"
+                                       class="form-control"
+                                       placeholder="Ejemplo: LOTE-1036" />
+
+                                <span asp-validation-for="Lote"
+                                      class="text-danger">
+                                </span>
+                            </div>
+
+                        </div>
+
+                        <div class="row">
+
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Producto"
+                                       class="form-label">
+                                </label>
+
+                                <select asp-for="Producto"
+                                        asp-items="ViewBag.Productos"
+                                        class="form-select">
+
+                                    <option value="">
+                                        Seleccione un producto
+                                    </option>
+                                </select>
+
+                                <span asp-validation-for="Producto"
+                                      class="text-danger">
+                                </span>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Inspector"
+                                       class="form-label">
+                                </label>
+
+                                <select asp-for="Inspector"
+                                        asp-items="ViewBag.Inspectores"
+                                        class="form-select">
+
+                                    <option value="">
+                                        Seleccione un inspector
+                                    </option>
+                                </select>
+
+                                <span asp-validation-for="Inspector"
+                                      class="text-danger">
+                                </span>
+                            </div>
+
+                        </div>
+
+                        <div class="row">
+
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="CantidadInspeccionada"
+                                       class="form-label">
+                                </label>
+
+                                <input asp-for="CantidadInspeccionada"
+                                       class="form-control"
+                                       min="1" />
+
+                                <span asp-validation-for="CantidadInspeccionada"
+                                      class="text-danger">
+                                </span>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="CantidadDefectuosa"
+                                       class="form-label">
+                                </label>
+
+                                <input asp-for="CantidadDefectuosa"
+                                       class="form-control"
+                                       min="0" />
+
+                                <span asp-validation-for="CantidadDefectuosa"
+                                      class="text-danger">
+                                </span>
+                            </div>
+
+                        </div>
+
+                        <div class="row">
+
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="TipoDefecto"
+                                       class="form-label">
+                                </label>
+
+                                <select asp-for="TipoDefecto"
+                                        class="form-select">
+
+                                    <option value="">
+                                        Seleccione un tipo de defecto
+                                    </option>
+
+                                    <option value="Sin defecto">
+                                        Sin defecto
+                                    </option>
+
+                                    <option value="Pantalla dañada">
+                                        Pantalla dañada
+                                    </option>
+
+                                    <option value="Batería defectuosa">
+                                        Batería defectuosa
+                                    </option>
+
+                                    <option value="Problema de carga">
+                                        Problema de carga
+                                    </option>
+
+                                    <option value="Daño estético">
+                                        Daño estético
+                                    </option>
+
+                                    <option value="Falla de audio">
+                                        Falla de audio
+                                    </option>
+                                </select>
+
+                                <span asp-validation-for="TipoDefecto"
+                                      class="text-danger">
+                                </span>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="FechaInspeccion"
+                                       class="form-label">
+                                </label>
+
+                                <input asp-for="FechaInspeccion"
+                                       class="form-control"
+                                       type="date"
+                                       max="@DateTime.Today.ToString("yyyy-MM-dd")" />
+
+                                <span asp-validation-for="FechaInspeccion"
+                                      class="text-danger">
+                                </span>
+                            </div>
+
+                        </div>
+
+                        <div class="alert alert-info">
+                            El resultado se calculará automáticamente:
+                            hasta 5 % de defectos será aprobado y más de
+                            5 % será rechazado.
+                        </div>
+
+                        <div class="d-flex justify-content-end gap-2">
+
+                            <a asp-controller="Calidad"
+                               asp-action="Index"
+                               class="btn btn-outline-secondary">
+                                Cancelar
+                            </a>
+
+                            <button type="submit"
+                                    class="btn btn-primary">
+                                Guardar inspección
+                            </button>
+
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

@@ -1,0 +1,281 @@
+﻿@model SistemaControlCalidad.ViewModels.DashboardCalidadViewModel
+
+@{
+    ViewData["Title"] = "Dashboard de calidad";
+}
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+            <h1>Dashboard de calidad</h1>
+
+            <p class="text-muted mb-0">
+                Resumen general de las inspecciones
+            </p>
+        </div>
+
+        <div>
+            <a asp-controller="Calidad"
+               asp-action="Index"
+               class="btn btn-outline-secondary">
+                Ver inspecciones
+            </a>
+
+            <a asp-controller="Calidad"
+               asp-action="Create"
+               class="btn btn-primary">
+                Nueva inspección
+            </a>
+        </div>
+
+    </div>
+
+    @if (Model.ExisteAlertaCritica)
+    {
+        <div class="alert alert-danger">
+            El porcentaje general de defectos supera el límite permitido del 5 %.
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-success">
+            El porcentaje general de defectos está dentro del límite permitido.
+        </div>
+    }
+
+    <div class="row g-3 mb-4">
+
+        <div class="col-md-3">
+            <div class="card shadow-sm h-100">
+                <div class="card-body text-center">
+
+                    <h6 class="text-muted">
+                        Total de inspecciones
+                    </h6>
+
+                    <h2>
+                        @Model.TotalInspecciones
+                    </h2>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card shadow-sm border-success h-100">
+                <div class="card-body text-center">
+
+                    <h6 class="text-muted">
+                        Aprobadas
+                    </h6>
+
+                    <h2 class="text-success">
+                        @Model.TotalAprobadas
+                    </h2>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card shadow-sm border-danger h-100">
+                <div class="card-body text-center">
+
+                    <h6 class="text-muted">
+                        Rechazadas
+                    </h6>
+
+                    <h2 class="text-danger">
+                        @Model.TotalRechazadas
+                    </h2>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card shadow-sm border-primary h-100">
+                <div class="card-body text-center">
+
+                    <h6 class="text-muted">
+                        Tasa de aprobación
+                    </h6>
+
+                    <h2 class="text-primary">
+                        @Model.PorcentajeAprobacion.ToString("0.00") %
+                    </h2>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="row g-3 mb-4">
+
+        <div class="col-md-4">
+            <div class="card shadow-sm h-100">
+
+                <div class="card-body">
+
+                    <h5 class="card-title">
+                        Porcentaje general de defectos
+                    </h5>
+
+                    <h2 class="@(Model.PromedioDefectos > 5 ? "text-danger" : "text-success")">
+                        @Model.PromedioDefectos.ToString("0.00") %
+                    </h2>
+
+                    <p class="mb-0">
+                        @Model.EstadoGeneral
+                    </p>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-sm h-100">
+
+                <div class="card-body">
+
+                    <h5 class="card-title">
+                        Inspector líder
+                    </h5>
+
+                    <h4 class="text-primary">
+                        @Model.MejorInspector
+                    </h4>
+
+                    <p class="text-muted mb-0">
+                        Inspector con mejor tasa de aprobación.
+                    </p>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-sm h-100">
+
+                <div class="card-body">
+
+                    <h5 class="card-title">
+                        Producto con más defectos
+                    </h5>
+
+                    <h4 class="text-danger">
+                        @Model.ProductoConMasDefectos
+                    </h4>
+
+                    <p class="text-muted mb-0">
+                        Producto con mayor proporción de unidades defectuosas.
+                    </p>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="card shadow-sm">
+
+        <div class="card-header">
+            <h5 class="mb-0">
+                Últimas cinco inspecciones
+            </h5>
+        </div>
+
+        <div class="card-body">
+
+            @if (!Model.UltimasInspecciones.Any())
+            {
+                <div class="alert alert-warning mb-0">
+                    No existen inspecciones registradas.
+                </div>
+            }
+            else
+            {
+                <div class="table-responsive">
+
+                    <table class="table table-hover align-middle">
+
+                        <thead class="table-dark">
+                            <tr>
+                                <th>Número</th>
+                                <th>Producto</th>
+                                <th>Inspector</th>
+                                <th>Defectos</th>
+                                <th>Resultado</th>
+                                <th>Fecha</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            @foreach (var inspeccion in Model.UltimasInspecciones)
+                            {
+                                <tr>
+
+                                    <td>
+                                        @inspeccion.NumeroInspeccion
+                                    </td>
+
+                                    <td>
+                                        @inspeccion.Producto
+                                    </td>
+
+                                    <td>
+                                        @inspeccion.Inspector
+                                    </td>
+
+                                    <td>
+                                        @inspeccion.CalcularPorcentajeDefectos().ToString("0.00") %
+                                    </td>
+
+                                    <td>
+
+                                        @if (inspeccion.Resultado == "Aprobado")
+                                        {
+                                            <span class="badge bg-success">
+                                                Aprobado
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-danger">
+                                                Rechazado
+                                            </span>
+                                        }
+
+                                    </td>
+
+                                    <td>
+                                        @inspeccion.FechaInspeccion.ToString("dd/MM/yyyy")
+                                    </td>
+
+                                    <td>
+                                        <a asp-controller="Calidad"
+                                           asp-action="Details"
+                                           asp-route-id="@inspeccion.Id"
+                                           class="btn btn-sm btn-outline-info">
+                                            Ver
+                                        </a>
+                                    </td>
+
+                                </tr>
+                            }
+
+                        </tbody>
+                    </table>
+
+                </div>
+            }
+
+        </div>
+    </div>
+
+</div>
